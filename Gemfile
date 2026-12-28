@@ -19,7 +19,7 @@ gem "sidekiq", "~> 8.1"
 
 # Assets & frontend (native Rails 8 stack, no Node required)
 gem "importmap-rails"
-gem "pagy", "~> 43.5.6"
+gem "pagy", "~> 43.8.3"
 gem "propshaft"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
@@ -34,7 +34,8 @@ gem "bootsnap", require: false
 gem "tzinfo-data", platforms: %i[windows jruby]
 
 # Image processing (ActiveStorage)
-gem "image_processing", "~> 1.14"
+gem "image_processing", "~> 2.3", ">= 2.3.1"
+gem "ruby-vips", "~> 2.3", require: false # soft dependency since image_processing 2.0
 
 gem "amazing_print", "~> 2.0"
 

@@ -1,4 +1,6 @@
-# link_pulse
+# LinkPulse
+
+[![CI](https://github.com/Daniel-Albino/LinkPulse/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Daniel-Albino/LinkPulse/actions/workflows/ci.yml)
 
 *[English version](README.md)*
 
@@ -6,6 +8,8 @@ Um encurtador de URLs feito com Rails 8, Hotwire e ViewComponent.
 
 Colas um link longo, recebes um curto. Cada visita a um link curto é registada
 como um evento de clique, e o dashboard mostra os totais por link.
+
+![Dashboard do LinkPulse com os cards de estatísticas e a tabela de links](docs/dashboard.png)
 
 ### Como funciona
 
@@ -57,9 +61,9 @@ XSS para quem lhe clica. Faz parse com `URI` em vez de uma regex.
 ## Arranque Rápido
 
 ```bash
-git clone <repo> link_pulse
+git clone https://github.com/Daniel-Albino/LinkPulse.git link_pulse
 cd link_pulse
-bash scripts/rename_project.sh o_teu_projeto   # também cria o .env
+cp .env.example .env
 docker compose up --build
 ```
 
@@ -74,13 +78,6 @@ docker compose up --build
 
 Sem ficheiros de marcação, sem passos manuais. Para saltar isto num container
 específico (o serviço sidekiq já o faz), define `SKIP_DB_PREPARE=true`.
-
-Se saltares o rename, copia primeiro o ficheiro de ambiente:
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
 
 URL da app: `http://localhost:3000`
 Health: `http://localhost:3000/health`
