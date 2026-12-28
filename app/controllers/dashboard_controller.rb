@@ -37,7 +37,7 @@ class DashboardController < ApplicationController
     @total_links = @links.count
     @total_clicks = ClickEvent.count
     @today_clicks = ClickEvent.where("created_at >= ?", Time.zone.now.beginning_of_day).count
-    @link_with_most_clicks = @links.joins(:click_events).group("links.id").order("COUNT(click_events.id) DESC").first
+    @link_with_most_clicks = @links.joins(:click_events).group("links.id").reorder("COUNT(click_events.id) DESC").first
   end
 
   def table_data(pagy_request: nil)

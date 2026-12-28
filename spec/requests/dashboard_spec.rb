@@ -50,6 +50,19 @@ RSpec.describe "Dashboard", type: :request do
       expect(response.body).to include(link.short_code)
       expect(response.body).to match(/>\s*3\s*</)
     end
+
+    it "shows the link with the most clicks as the most active one, even when a newer link has clicks" do
+      older = create(:link, created_at: 2.days.ago)
+      newer = create(:link, created_at: 1.day.ago)
+      create_list(:click_event, 3, link: older)
+      create_list(:click_event, 2, link: newer)
+
+      get dashboard_path
+
+      # Both codes are also in the table, so read the value inside the card.
+      title = response.parsed_body.css("h3").find { |h3| h3.text == I18n.t("dashboard.cards.most_active_link") }
+      expect(title.next_element.text).to eq(older.short_code)
+    end
   end
 
   describe "POST /dashboard/generate_short_url" do
